@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prep Hub • Dashboard</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Prep Hub</h1>
+      <p class="subhead">Science and maths practice, daily quizzes, AI tutoring.</p>
+    </div>
+    <div id="signin-container" style="display:flex;gap:8px;align-items:center">
+      <button id="signin-btn" class="btn btn--primary">Sign in with Google</button>
+    </div>
+    <div id="user-box" style="display:none;gap:10px;align-items:center">
+      <div class="avatar" id="user-avatar" style="width:32px;height:32px;font-size:13px"></div>
+      <div style="display:flex;flex-direction:column">
+        <div id="user-name" style="font-size:14px;font-weight:600">Signed in</div>
+        <div id="user-email" style="font-size:12px;color:var(--muted)"></div>
+      </div>
+      <button id="signout-btn" class="btn btn--ghost btn--outline" style="padding:6px 12px">Sign out</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="dashboard.html" class="nav-item active">Home</a>
+    <a href="subjects.html" class="nav-item">Subjects</a>
+    <a href="quizzes.html" class="nav-item">Quizzes</a>
+    <a href="upload.html" class="nav-item">Upload slides</a>
+    <a href="chat.html" class="nav-item">EduBot</a>
+    <a href="voice.html" class="nav-item">Voice Battle</a>
+    <a href="speed.html" class="nav-item">Speed Math</a>
+  </nav>
+
+  <section class="stats">
+    <div class="card stat"><span class="label">Streak</span><b class="value">6 days</b><em class="change up">+1 today</em></div>
+    <div class="card stat"><span class="label">Accuracy</span><b class="value">78%</b><em class="change up">+5% this week</em></div>
+    <div class="card stat"><span class="label">Questions</span><b class="value">142</b><em class="change up">12 today</em></div>
+    <div class="card stat"><span class="label">Weak spots</span><b class="value">8</b><em class="change down">3 to fix</em></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span>Today</span><a href="#" class="btn btn--ghost btn--outline">View all</a></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Daily Challenge</h3>
+        <p>Biology, Chemistry, Mathematics, Physics. Buzz and speak your answers.</p>
+        <a href="#" class="btn btn--primary btn--outline" style="margin-top:10px">Start challenge</a>
+      </div>
+      <div class="card">
+        <h3>Weak Spots</h3>
+        <p>Questions you missed recently. Review them to raise your accuracy.</p>
+        <a href="#" class="btn btn--primary btn--outline" style="margin-top:10px">Review now</a>
+      </div>
+      <div class="card">
+        <h3>Study Pulse</h3>
+        <p>Short reminder for today's lesson. Tap to pick up where you left off.</p>
+        <a href="#" class="btn btn--primary btn--outline" style="margin-top:10px">Continue</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span>Recent activity</span></div>
+    <div class="card">
+      <div class="list">
+        <div class="item">
+          <div class="avatar">M</div>
+          <div class="text"><b>Mathematics</b><span>Algebra • 15 min ago</span></div>
+          <div class="value">8/10</div>
+        </div>
+        <div class="item">
+          <div class="avatar">P</div>
+          <div class="text"><b>Physics</b><span>Mechanics • 1 h ago</span></div>
+          <div class="value">6/10</div>
+        </div>
+        <div class="item">
+          <div class="avatar">C</div>
+          <div class="text"><b>Chemistry</b><span>Bonding • 3 h ago</span></div>
+          <div class="value">7/10</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="signed-out" style="padding:16px;text-align:center;color:var(--muted);margin-top:12px">
+    Sign in to track your streak, accuracy and weak spots.
+  </div>
+</div>
+<script>
+// Google sign-in flow. Replace GOOGLE_CLIENT_ID with your own Google Cloud client ID.
+const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+
+function loadGoogle() {
+  return new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.onload = resolve;
+    document.head.appendChild(s);
+  });
+}
+
+async function initSignIn() {
+  await loadGoogle();
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleCredential
+  });
+  google.accounts.id.renderButton(
+    document.getElementById('signin-container'),
+    { theme: 'outline', size: 'large', width: '250px', text: 'signin_with', logo_alignment: 'center' }
+  );
+}
+
+function handleCredential(credential) {
+  const payload = JSON.parse(atob(credential.credential.split('.')[1]));
+  document.getElementById('user-name').textContent = payload.name;
+  document.getElementById('user-email').textContent = payload.email;
+  const initials = (payload.given_name || payload.name || 'U').charAt(0).toUpperCase();
+  document.getElementById('user-avatar').textContent = initials;
+  document.getElementById('signed-out').style.display = 'none';
+  document.getElementById('user-box').style.display = 'flex';
+  document.getElementById('signin-btn').style.display = 'none';
+}
+
+document.getElementById('signout-btn').addEventListener('click', () => {
+  document.getElementById('signed-out').style.display = 'block';
+  document.getElementById('user-box').style.display = 'none';
+  document.getElementById('signin-btn').style.display = 'inline-flex';
+});
+
+initSignIn();
+</script>
+</body>
+</html>

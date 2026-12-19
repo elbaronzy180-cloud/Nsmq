@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prep Hub &bull; EduBot</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="dashboard.html" class="btn btn--ghost">Back</a>
+    <div>
+      <h1>EduBot</h1>
+      <p class="subhead">AI tutoring with explanations and follow-up turns.</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="dashboard.html" class="nav-item">Home</a>
+    <a href="subjects.html" class="nav-item">Subjects</a>
+    <a href="quizzes.html" class="nav-item">Quizzes</a>
+    <a href="upload.html" class="nav-item">Upload slides</a>
+    <a href="#" class="nav-item active">EduBot</a>
+    <a href="voice.html" class="nav-item">Voice Battle</a>
+    <a href="speed.html" class="nav-item">Speed Math</a>
+  </nav>
+
+  <section class="section">
+    <div class="card" style="height:520px;display:flex;flex-direction:column">
+      <div style="border-bottom:1px solid var(--line);padding:12px 14px;font-size:13px;font-weight:600;color:var(--muted);flex-shrink:0">EduBot &bull; Study tutor</div>
+      <div id="chat" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px;align-items:flex-end">
+          <div class="avatar" style="background:var(--accent-soft);color:var(--ink-on-accent)">E</div>
+          <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;max-width:75%;font-size:14px;color:var(--ink)">
+            Hi, I'm EduBot. Ask me about any topic — an equation, a proof, a concept — and I'll explain it step by step.
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;flex-shrink:0">
+        <input type="text" id="msg" placeholder="Ask EduBot..." style="flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:14px;font-family:inherit">
+        <button id="send" class="btn btn--primary">Send</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const input = document.getElementById('msg');
+const send = document.getElementById('send');
+const chat = document.getElementById('chat');
+
+function addBubble(text, who) {
+  const div = document.createElement('div');
+  div.style.display = 'flex';
+  div.style.gap = '10px';
+  div.style.alignItems = 'flex-end';
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.style.background = who === 'me' ? 'var(--accent)' : 'var(--accent-soft)';
+  avatar.style.color = who === 'me' ? 'var(--ink-on-accent)' : 'var(--ink-on-accent)';
+  avatar.textContent = who === 'me' ? 'J' : 'E';
+  const bubble = document.createElement('div');
+  bubble.style.background = who === 'me' ? 'var(--accent)' : 'var(--surface)';
+  bubble.style.border = who === 'me' ? 'none' : '1px solid var(--line)';
+  bubble.style.borderRadius = 'var(--radius)';
+  bubble.style.padding = '10px 14px';
+  bubble.style.maxWidth = '75%';
+  bubble.style.fontSize = '14px';
+  bubble.style.color = who === 'me' ? 'var(--ink-on-accent)' : 'var(--ink)';
+  bubble.textContent = text;
+  if (who === 'me') div.style.flexDirection = 'row-reverse';
+  div.appendChild(avatar);
+  div.appendChild(bubble);
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function reply(userText) {
+  const res = await fetch('https://api.example.com/edu-bot', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({message: userText})
+  }).catch(() => null);
+  const text = res && res.ok ? (await res.json()).reply : "I couldn't reach the tutor just now. Try again in a moment.";
+  addBubble(text, 'bot');
+}
+
+send.addEventListener('click', () => {
+  const t = input.value.trim();
+  if (!t) return;
+  addBubble(t, 'me');
+  input.value = '';
+  reply(t);
+});
+input.addEventListener('keypress', e => { if (e.key === 'Enter') send.click(); });
+</script>
+</body>
+</html>

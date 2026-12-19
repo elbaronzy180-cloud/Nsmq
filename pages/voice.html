@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prep Hub &bull; Voice Battle</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="dashboard.html" class="btn btn--ghost">Back</a>
+    <div>
+      <h1>Voice Battle</h1>
+      <p class="subhead">Create or join a room, confirm readiness, then speak your answers.</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="dashboard.html" class="nav-item">Home</a>
+    <a href="subjects.html" class="nav-item">Subjects</a>
+    <a href="quizzes.html" class="nav-item">Quizzes</a>
+    <a href="upload.html" class="nav-item">Upload slides</a>
+    <a href="chat.html" class="nav-item">EduBot</a>
+    <a href="#" class="nav-item active">Voice Battle</a>
+    <a href="speed.html" class="nav-item">Speed Math</a>
+  </nav>
+
+  <section class="section">
+    <div class="section-title"><span>Create or join a room</span></div>
+    <div class="card" style="max-width:560px">
+      <form id="room-form" style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="topic" style="font-size:14px;font-weight:600">Topic</label>
+          <input type="text" id="topic" placeholder="e.g. Algebra &bull; Term 2" style="padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:14px">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="players" style="font-size:14px;font-weight:600">Players</label>
+          <select id="players" style="padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:14px">
+            <option>2 players</option>
+            <option>4 players</option>
+            <option>6 players</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary">Create room</button>
+      </form>
+      <div id="join-box" style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:none">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Have a room code?</p>
+        <input type="text" id="roomcode" placeholder="Enter room code" style="padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:14px;width:100%;max-width:240px">
+        <button id="join-btn" class="btn btn--primary btn--outline" style="margin-top:8px">Join room</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span>How a match works</span></div>
+    <div class="card">
+      <div class="list">
+        <div class="item"><div class="avatar">1</div><div class="text"><b>Create or join</b><span>Pick a topic and confirm you're ready</span></div></div>
+        <div class="item"><div class="avatar">2</div><div class="text"><b>Hear the prompt</b><span>Quiz questions are read aloud on your device</span></div></div>
+        <div class="item"><div class="avatar">3</div><div class="text"><b>Speak your answer</b><span>Answer out loud instead of typing</span></div></div>
+        <div class="item"><div class="avatar">4</div><div class="text"><b>Battle service scores</b><span>Recognized answers are scored and match results are shown</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="match" style="margin-top:20px;display:none">
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:8px">Room <span id="room-name" style="font-weight:600">—</span></h3>
+      <p id="match-status" style="font-size:13px;color:var(--muted)">Waiting for players…</p>
+      <button id="ready-btn" class="btn btn--primary" style="margin-top:10px">I'm ready</button>
+    </div>
+  </div>
+</div>
+<script>
+const form = document.getElementById('room-form');
+const joinBox = document.getElementById('join-box');
+const match = document.getElementById('match');
+const roomName = document.getElementById('room-name');
+const status = document.getElementById('match-status');
+const ready = document.getElementById('ready-btn');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const topic = document.getElementById('topic').value || 'Study room';
+  roomName.textContent = topic;
+  form.style.display = 'none';
+  joinBox.style.display = 'block';
+});
+
+document.getElementById('join-btn').addEventListener('click', () => {
+  const code = document.getElementById('roomcode').value.trim();
+  if (!code) return alert('Enter a room code');
+  roomName.textContent = 'Room ' + code;
+  joinBox.style.display = 'none';
+  match.style.display = 'block';
+});
+
+ready.addEventListener('click', () => {
+  ready.textContent = 'Ready';
+  ready.disabled = true;
+  status.textContent = 'You are ready. Waiting for other players…';
+  status.style.color = 'var(--up)';
+});
+</script>
+</body>
+</html>

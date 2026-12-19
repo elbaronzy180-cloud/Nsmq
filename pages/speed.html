@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prep Hub &bull; Speed Math Arena</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="dashboard.html" class="btn btn--ghost">Back</a>
+    <div>
+      <h1>Speed Math Arena</h1>
+      <p class="subhead">Timed mental maths practice with competitive modes.</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="dashboard.html" class="nav-item">Home</a>
+    <a href="subjects.html" class="nav-item">Subjects</a>
+    <a href="quizzes.html" class="nav-item">Quizzes</a>
+    <a href="upload.html" class="nav-item">Upload slides</a>
+    <a href="chat.html" class="nav-item">EduBot</a>
+    <a href="voice.html" class="nav-item">Voice Battle</a>
+    <a href="#" class="nav-item active">Speed Math</a>
+  </nav>
+
+  <section class="section">
+    <div class="section-title"><span>Start a round</span></div>
+    <div class="card" style="max-width:560px">
+      <form id="arena-form" style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="mode" style="font-size:14px;font-weight:600">Mode</label>
+          <select id="mode" style="padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:14px">
+            <option>Addition &amp; subtraction</option>
+            <option>Multiplication</option>
+            <option>Division</option>
+            <option>Mixed</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="time" style="font-size:14px;font-weight:600">Time limit</label>
+          <select id="time" style="padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:14px">
+            <option>60 seconds</option>
+            <option>120 seconds</option>
+            <option>3 minutes</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary">Start round</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span>Your best scores</span></div>
+    <div class="card">
+      <div class="list">
+        <div class="item"><div class="avatar">+</div><div class="text"><b>Addition &amp; subtraction</b><span>60 seconds &bull; Best round</span></div><div class="value">42 correct</div></div>
+        <div class="item"><div class="avatar">x</div><div class="text"><b>Multiplication</b><span>120 seconds &bull; Best round</span></div><div class="value">31 correct</div></div>
+        <div class="item"><div class="avatar">÷</div><div class="text"><b>Division</b><span>60 seconds &bull; Best round</span></div><div class="value">18 correct</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span>How it works</span></div>
+    <div class="card">
+      <p style="font-size:14px;color:var(--muted)">You get timed mental maths questions. After a round, review your score and the related results. Competitive modes let you compare against other players.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>
